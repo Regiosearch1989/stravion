@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>STRAVION – Operations Consulting Schweiz | Prozessoptimierung & Lean Management</title>
   <meta name="description" content="STRAVION bietet erstklassige Operations-Beratung für KMU in der DACH-Region und am Balkan. Prozessoptimierung, Lean Management, Interims Management und Coaching für Führungskräfte." />
+  <meta name="og:title" content="STRAVION – Operations Consulting. Built on Partnership." />
+  <meta name="og:description" content="Strategische Klarheit für nachhaltige Unternehmensentwicklung im DACH-Raum." />
   <meta name="keywords" content="Operations Consulting Schweiz, Prozessoptimierung KMU, Lean Management Beratung, Interims Management, Coaching Führungskräfte, DACH Unternehmensberatung" />
 
   <!-- Open Graph -->
@@ -231,7 +233,9 @@
       align-items: center;
       justify-content: space-between;
       height: 76px;
-      gap: 12px;
+      gap: 8px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
     }
 
     /* Logo */
@@ -240,8 +244,7 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      min-width: 0;
-      flex-shrink: 1;
+      flex-shrink: 0;
     }
     .logo-img {
       height: 40px;
@@ -276,12 +279,13 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 40px;
+      gap: 24px;
+      flex-shrink: 1;
     }
     .nav-link {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: rgba(255,255,255,0.85);
       position: relative;
       transition: color var(--transition);
@@ -299,6 +303,52 @@
     }
     .nav-link:hover { color: var(--charcoal); }
     .nav-link:hover::after { width: 100%; }
+
+    /* ── Header CTA – kompakter als allgemeine .btn ── */
+    .header-cta {
+      padding: 11px 20px !important;
+      font-size: 11.5px !important;
+      letter-spacing: 0.08em !important;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* ── Language switcher ── */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 1px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.5);
+      background: transparent;
+      border: none;
+      border-radius: 3px;
+      padding: 5px 9px;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+      line-height: 1;
+    }
+    .lang-btn:hover { color: var(--white); }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--white);
+    }
+    #header.scrolled .lang-btn { color: rgba(0,0,0,0.4); }
+    #header.scrolled .lang-btn.active { color: var(--white); }
+    #header.scrolled .lang-switcher {
+      background: rgba(0,0,0,0.06);
+      border-color: rgba(0,0,0,0.12);
+    }
 
     /* Mobile menu toggle */
     .menu-toggle {
@@ -382,7 +432,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
+      object-position: center 30%;
       display: block;
       z-index: 0;
     }
@@ -1435,7 +1485,7 @@
 
     .testimonials-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 2px;
     }
 
@@ -1961,6 +2011,12 @@
       .testimonials-grid { grid-template-columns: 1fr; }
     }
 
+    /* Mittlerer Breakpoint: CTA ausblenden, Nav etwas kompakter */
+    @media (max-width: 1100px) {
+      .header-cta { display: none; }
+      .nav { gap: 18px; }
+    }
+
     @media (max-width: 768px) {
       :root { --section-pad: 64px; }
       .container { padding: 0 20px; }
@@ -2104,21 +2160,28 @@
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="nav" aria-label="Hauptnavigation">
-          <a href="#leistungen" class="nav-link">Leistungen</a>
-          <a href="#ueber-uns" class="nav-link">Über uns</a>
-          <a href="#vorgehen" class="nav-link">Vorgehen</a>
-          <a href="#fallstudien" class="nav-link">Fallstudien</a>
-          <a href="#kontakt" class="nav-link">Kontakt</a>
+        <nav class="nav" data-i18n-aria="nav_aria" aria-label="Hauptnavigation">
+          <a href="#leistungen" class="nav-link" data-i18n="nav_services">Leistungen</a>
+          <a href="#ueber-uns" class="nav-link" data-i18n="nav_about">Über uns</a>
+          <a href="#vorgehen" class="nav-link" data-i18n="nav_approach">Vorgehen</a>
+          <a href="#fallstudien" class="nav-link" data-i18n="nav_cases">Fallstudien</a>
+          <a href="#kontakt" class="nav-link" data-i18n="nav_contact">Kontakt</a>
         </nav>
 
+        <!-- Language Switcher -->
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn active" data-lang="de">DE</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="sr">SR</button>
+        </div>
+
         <!-- CTA Button -->
-        <a href="#kontakt" class="btn btn-gold header-cta btn-arrow">
+        <a href="#kontakt" class="btn btn-gold header-cta btn-arrow" data-i18n="nav_cta">
           Strategiegespräch anfragen
         </a>
 
         <!-- Mobile toggle -->
-        <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">
+        <button class="menu-toggle" id="menuToggle" data-i18n-aria="menu_aria" aria-label="Menü öffnen" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -2127,13 +2190,13 @@
       </div>
 
       <!-- Mobile Navigation -->
-      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
-        <a href="#leistungen" class="nav-link">Leistungen</a>
-        <a href="#ueber-uns" class="nav-link">Über uns</a>
-        <a href="#vorgehen" class="nav-link">Vorgehen</a>
-        <a href="#fallstudien" class="nav-link">Fallstudien</a>
-        <a href="#kontakt" class="nav-link">Kontakt</a>
-        <a href="#kontakt" class="btn btn-gold" style="text-align:center;">Strategiegespräch anfragen</a>
+      <nav class="mobile-nav" id="mobileNav" data-i18n-aria="nav_mobile_aria" aria-label="Mobile Navigation">
+        <a href="#leistungen" class="nav-link" data-i18n="nav_services">Leistungen</a>
+        <a href="#ueber-uns" class="nav-link" data-i18n="nav_about">Über uns</a>
+        <a href="#vorgehen" class="nav-link" data-i18n="nav_approach">Vorgehen</a>
+        <a href="#fallstudien" class="nav-link" data-i18n="nav_cases">Fallstudien</a>
+        <a href="#kontakt" class="nav-link" data-i18n="nav_contact">Kontakt</a>
+        <a href="#kontakt" class="btn btn-gold" style="text-align:center;" data-i18n="nav_cta">Strategiegespräch anfragen</a>
       </nav>
     </div>
   </header>
@@ -2143,46 +2206,35 @@
        2. HERO SECTION
   ============================================================ -->
   <section id="hero">
-    <!-- Full-bleed background video -->
-    <video
-      class="hero-bg-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      poster="hero-image.jpg"
-    >
-      <source src="promo-video.mp4" type="video/mp4" />
-      <!-- Fallback image if video not supported -->
-      <img
-        src="hero-image.jpg"
-        alt="Strategisches Beratungsgespräch – STRAVION Operations Consulting"
-        class="hero-bg-img"
-      />
-    </video>
+    <!-- Full-bleed background image -->
+    <img
+      src="hero-bg.jpg"
+      data-i18n-alt="hero_img_alt"
+      alt="Strategisches Beratungsgespräch – STRAVION Operations Consulting"
+      class="hero-bg-img"
+    />
     <!-- Dark gradient overlay for text legibility -->
     <div class="hero-overlay"></div>
 
     <div class="container" style="position:relative; z-index:2;">
       <div class="hero-inner">
         <div class="hero-content">
-          <span class="hero-eyebrow">Operations Consulting · DACH & Balkan</span>
+          <span class="hero-eyebrow" data-i18n="hero_eyebrow">Operations Consulting · DACH & Balkan</span>
 
-          <h1 class="hero-title">
+          <h1 class="hero-title" data-i18n-html="hero_title">
             Strategische Klarheit für nachhaltige<br />
             <em>Unternehmensentwicklung</em>
           </h1>
 
-          <p class="hero-sub">
+          <p class="hero-sub" data-i18n="hero_sub">
             Wir optimieren Prozesse, steigern Effizienz und begleiten Unternehmen in entscheidenden Wachstumsphasen – mit Erfahrung, Struktur und einem klaren Fokus auf messbare Resultate.
           </p>
 
           <div class="hero-ctas">
-            <a href="#kontakt" class="btn btn-gold btn-arrow">
+            <a href="#kontakt" class="btn btn-gold btn-arrow" data-i18n="hero_cta_primary">
               Unverbindliches Gespräch anfragen
             </a>
-            <a href="#leistungen" class="btn btn-outline-white">
+            <a href="#leistungen" class="btn btn-outline-white" data-i18n="hero_cta_secondary">
               Leistungen entdecken
             </a>
           </div>
@@ -2194,8 +2246,8 @@
               </svg>
             </div>
             <div class="hero-trust-text">
-              <strong>Vertrauen durch Erfahrung</strong>
-              Langjährige Expertise in Industrie & Produktion
+              <strong data-i18n="hero_trust_strong">Vertrauen durch Erfahrung</strong>
+              <span data-i18n="hero_trust_text">Langjährige Expertise in Industrie & Produktion</span>
             </div>
           </div>
         </div>
@@ -2210,26 +2262,26 @@
   <section id="trust">
     <div class="container">
       <div class="trust-inner reveal">
-        <span class="trust-label">Vertrauen von Industrieunternehmen im DACH Raum</span>
+        <span class="trust-label" data-i18n="trust_label">Vertrauen von Industrieunternehmen im DACH Raum</span>
 
         <div class="trust-divider"></div>
 
         <div class="trust-stats">
           <div class="trust-stat">
             <span class="trust-stat-num">15<span>+</span></span>
-            <span class="trust-stat-label">Jahre Erfahrung</span>
+            <span class="trust-stat-label" data-i18n="trust_stat1_label">Jahre Erfahrung</span>
           </div>
           <div class="trust-stat">
             <span class="trust-stat-num">80<span>+</span></span>
-            <span class="trust-stat-label">Projekte</span>
+            <span class="trust-stat-label" data-i18n="trust_stat2_label">Projekte</span>
           </div>
           <div class="trust-stat">
             <span class="trust-stat-num">3</span>
-            <span class="trust-stat-label">Regionen</span>
+            <span class="trust-stat-label" data-i18n="trust_stat3_label">Regionen</span>
           </div>
           <div class="trust-stat">
             <span class="trust-stat-num">100<span>%</span></span>
-            <span class="trust-stat-label">Hands-on</span>
+            <span class="trust-stat-label" data-i18n="trust_stat4_label">Hands-on</span>
           </div>
         </div>
       </div>
@@ -2245,11 +2297,11 @@
 
       <div class="services-header">
         <div class="reveal">
-          <span class="section-label">Leistungen</span>
-          <h2 class="section-title">Beratung, die<br />wirklich bewegt</h2>
+          <span class="section-label" data-i18n="services_label">Leistungen</span>
+          <h2 class="section-title" data-i18n-html="services_title">Beratung, die<br />wirklich bewegt</h2>
         </div>
         <div class="services-header-right reveal delay-2">
-          <p class="section-subtitle">
+          <p class="section-subtitle" data-i18n="services_subtitle">
             Massgeschneiderte Lösungen für Industrieunternehmen im DACH-Raum – von der Analyse bis zur nachhaltigen Umsetzung.
           </p>
         </div>
@@ -2266,11 +2318,11 @@
                 <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
               </svg>
             </div>
-            <h3 class="service-title">Prozessoptimierung</h3>
-            <p class="service-text">
+            <h3 class="service-title" data-i18n="s1_title">Prozessoptimierung</h3>
+            <p class="service-text" data-i18n="s1_text">
               Wir analysieren Ihre bestehenden Abläufe, identifizieren Engpässe und entwickeln massgeschneiderte Lösungen für eine nachhaltig höhere Effizienz. Von der Wertstromanalyse bis zur vollständigen Prozessrestrukturierung – mit klarem Fokus auf messbare Resultate.
             </p>
-            <a href="#kontakt" class="service-link btn-arrow">Mehr erfahren</a>
+            <a href="#kontakt" class="service-link btn-arrow" data-i18n="s1_link">Mehr erfahren</a>
           </div>
         </div>
 
@@ -2283,8 +2335,8 @@
                 <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
               </svg>
             </div>
-            <h3 class="service-title">Lean Management</h3>
-            <p class="service-text">
+            <h3 class="service-title" data-i18n="s2_title">Lean Management</h3>
+            <p class="service-text" data-i18n="s2_text">
               Schlanke Strukturen, maximale Wertschöpfung. Wir implementieren Lean-Prinzipien nachhaltig in Ihre Organisation – praxisnah, messbar und mit echtem Impact.
             </p>
           </div>
@@ -2299,8 +2351,8 @@
                 <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
               </svg>
             </div>
-            <h3 class="service-title">Interims Management</h3>
-            <p class="service-text">
+            <h3 class="service-title" data-i18n="s3_title">Interims Management</h3>
+            <p class="service-text" data-i18n="s3_text">
               Erfahrene Führungspräsenz genau dann, wenn Sie sie brauchen. Nahtlose Überbrückung von Vakanzen mit sofortiger Handlungsfähigkeit.
             </p>
           </div>
@@ -2315,8 +2367,8 @@
                 <path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
               </svg>
             </div>
-            <h3 class="service-title">Coaching für Führungskräfte</h3>
-            <p class="service-text">
+            <h3 class="service-title" data-i18n="s4_title">Coaching für Führungskräfte</h3>
+            <p class="service-text" data-i18n="s4_text">
               Individuelle Begleitung von Geschäftsführern und Führungskräften. Persönliche Stärken entfalten, Entscheidungskompetenz schärfen.
             </p>
           </div>
@@ -2331,8 +2383,8 @@
                 <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
               </svg>
             </div>
-            <h3 class="service-title">Projektmanagement</h3>
-            <p class="service-text">
+            <h3 class="service-title" data-i18n="s5_title">Projektmanagement</h3>
+            <p class="service-text" data-i18n="s5_text">
               Strukturierte Umsetzung komplexer Vorhaben. Von der Planung bis zur erfolgreichen Abnahme – termingerecht, kosteneffizient.
             </p>
           </div>
@@ -2350,55 +2402,55 @@
     <div class="container">
 
       <div class="approach-header reveal">
-        <span class="section-label" style="color:var(--gold-pale);">Vorgehen</span>
-        <h2 class="section-title">Strukturiert. Fokussiert. Wirksam.</h2>
-        <p class="section-subtitle" style="color:rgba(255,255,255,0.45);">Unser bewährter Drei-Phasen-Ansatz garantiert klare Resultate in jeder Projektetappe.</p>
+        <span class="section-label" style="color:var(--gold-pale);" data-i18n="approach_label">Vorgehen</span>
+        <h2 class="section-title" data-i18n="approach_title">Strukturiert. Fokussiert. Wirksam.</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.45);" data-i18n="approach_subtitle">Unser bewährter Drei-Phasen-Ansatz garantiert klare Resultate in jeder Projektetappe.</p>
       </div>
 
       <div class="approach-flow">
 
         <div class="approach-step reveal">
           <div class="approach-step-num">01</div>
-          <div class="approach-step-phase">Phase I</div>
-          <h3 class="approach-step-title">Analyse</h3>
-          <p class="approach-step-text">
+          <div class="approach-step-phase" data-i18n="phase1">Phase I</div>
+          <h3 class="approach-step-title" data-i18n="a1_title">Analyse</h3>
+          <p class="approach-step-text" data-i18n="a1_text">
             Wir tauchen tief in Ihre bestehenden Strukturen ein. Gemeinsam mit Ihrem Team erfassen wir Ist-Zustand, Potenziale und Engpässe mit methodischer Präzision.
           </p>
           <ul class="approach-step-points">
-            <li class="approach-step-point">Wertstromanalyse & Prozess-Mapping</li>
-            <li class="approach-step-point">Stakeholder-Interviews</li>
-            <li class="approach-step-point">KPI-Baseline & Benchmarking</li>
-            <li class="approach-step-point">Potenzial-Assessment</li>
+            <li class="approach-step-point" data-i18n="a1_p1">Wertstromanalyse & Prozess-Mapping</li>
+            <li class="approach-step-point" data-i18n="a1_p2">Stakeholder-Interviews</li>
+            <li class="approach-step-point" data-i18n="a1_p3">KPI-Baseline & Benchmarking</li>
+            <li class="approach-step-point" data-i18n="a1_p4">Potenzial-Assessment</li>
           </ul>
         </div>
 
         <div class="approach-step reveal delay-2">
           <div class="approach-step-num">02</div>
-          <div class="approach-step-phase">Phase II</div>
-          <h3 class="approach-step-title">Strategie</h3>
-          <p class="approach-step-text">
+          <div class="approach-step-phase" data-i18n="phase2">Phase II</div>
+          <h3 class="approach-step-title" data-i18n="a2_title">Strategie</h3>
+          <p class="approach-step-text" data-i18n="a2_text">
             Auf Basis der Analyse entwickeln wir eine massgeschneiderte Roadmap – klar priorisiert, realistisch umsetzbar und auf Ihre Ziele ausgerichtet.
           </p>
           <ul class="approach-step-points">
-            <li class="approach-step-point">Lösungskonzept & Roadmap</li>
-            <li class="approach-step-point">Quick Wins & langfristige Ziele</li>
-            <li class="approach-step-point">Ressourcen & Zeitplanung</li>
-            <li class="approach-step-point">Change Management Strategie</li>
+            <li class="approach-step-point" data-i18n="a2_p1">Lösungskonzept & Roadmap</li>
+            <li class="approach-step-point" data-i18n="a2_p2">Quick Wins & langfristige Ziele</li>
+            <li class="approach-step-point" data-i18n="a2_p3">Ressourcen & Zeitplanung</li>
+            <li class="approach-step-point" data-i18n="a2_p4">Change Management Strategie</li>
           </ul>
         </div>
 
         <div class="approach-step reveal delay-4">
           <div class="approach-step-num">03</div>
-          <div class="approach-step-phase">Phase III</div>
-          <h3 class="approach-step-title">Umsetzung</h3>
-          <p class="approach-step-text">
+          <div class="approach-step-phase" data-i18n="phase3">Phase III</div>
+          <h3 class="approach-step-title" data-i18n="a3_title">Umsetzung</h3>
+          <p class="approach-step-text" data-i18n="a3_text">
             Wir begleiten Sie bei der Implementierung – nicht nur als Berater, sondern als aktiver Umsetzer an Ihrer Seite. Bis die Ergebnisse messbar sind.
           </p>
           <ul class="approach-step-points">
-            <li class="approach-step-point">Hands-on Implementierung</li>
-            <li class="approach-step-point">Team-Training & Befähigung</li>
-            <li class="approach-step-point">Fortlaufendes Monitoring</li>
-            <li class="approach-step-point">Nachhaltige Verankerung</li>
+            <li class="approach-step-point" data-i18n="a3_p1">Hands-on Implementierung</li>
+            <li class="approach-step-point" data-i18n="a3_p2">Team-Training & Befähigung</li>
+            <li class="approach-step-point" data-i18n="a3_p3">Fortlaufendes Monitoring</li>
+            <li class="approach-step-point" data-i18n="a3_p4">Nachhaltige Verankerung</li>
           </ul>
         </div>
 
@@ -2425,21 +2477,21 @@
           </div>
           <div class="portrait-badge">
             <div class="portrait-badge-num">15+</div>
-            <div class="portrait-badge-text">Jahre Industrie-<br/>erfahrung</div>
+            <div class="portrait-badge-text" data-i18n-html="about_badge_text">Jahre Industrie-<br/>erfahrung</div>
           </div>
         </div>
 
         <!-- Content -->
         <div class="about-content reveal delay-2">
-          <span class="section-label">Über uns</span>
+          <span class="section-label" data-i18n="about_label">Über uns</span>
           <h2 class="about-name">Dejan Peric</h2>
-          <p class="about-role">Gründer & Managing Partner</p>
+          <p class="about-role" data-i18n="about_role">Gründer & Managing Partner</p>
 
           <div class="about-bio">
-            <p>
+            <p data-i18n="about_bio1">
               Mit über 15 Jahren Praxiserfahrung in Industrie und produzierendem Gewerbe kennt Dejan Peric die Herausforderungen von KMU aus erster Hand – als Führungskraft, Projektleiter und Berater in der DACH-Region und am Balkan.
             </p>
-            <p>
+            <p data-i18n="about_bio2">
               STRAVION wurde mit einer klaren Vision gegründet: Beratung, die nicht bei der Strategie aufhört, sondern erst bei messbaren Ergebnissen. Wir stehen für Transparenz, Hands-on-Mentalität und eine Partnerschaft auf Augenhöhe.
             </p>
           </div>
@@ -2452,8 +2504,8 @@
                 </svg>
               </span>
               <div class="credential-text">
-                <strong>Operative Führungserfahrung</strong>
-                Produktionsleitung, COO-Mandate und Interim Management in Industrieunternehmen
+                <strong data-i18n="cred1_strong">Operative Führungserfahrung</strong>
+                <span data-i18n="cred1_text">Produktionsleitung, COO-Mandate und Interim Management in Industrieunternehmen</span>
               </div>
             </div>
             <div class="credential">
@@ -2463,8 +2515,8 @@
                 </svg>
               </span>
               <div class="credential-text">
-                <strong>Lean & Process Excellence</strong>
-                Lean-Experte mit nachgewiesener Umsetzungskompetenz
+                <strong data-i18n="cred2_strong">Lean & Process Excellence</strong>
+                <span data-i18n="cred2_text">Lean-Experte mit nachgewiesener Umsetzungskompetenz</span>
               </div>
             </div>
             <div class="credential">
@@ -2474,13 +2526,13 @@
                 </svg>
               </span>
               <div class="credential-text">
-                <strong>Internationale Projekterfahrung</strong>
-                DACH-Raum, Balkan und internationales Industrieumfeld
+                <strong data-i18n="cred3_strong">Internationale Projekterfahrung</strong>
+                <span data-i18n="cred3_text">DACH-Raum, Balkan und internationales Industrieumfeld</span>
               </div>
             </div>
           </div>
 
-          <a href="#kontakt" class="btn btn-gold btn-arrow">
+          <a href="#kontakt" class="btn btn-gold btn-arrow" data-i18n="about_cta">
             Gespräch anfragen
           </a>
         </div>
@@ -2500,52 +2552,52 @@
         <!-- Visual / Quote -->
         <div class="diff-visual reveal">
           <div class="diff-visual-box">
-            <blockquote class="diff-quote">
+            <blockquote class="diff-quote" data-i18n="diff_quote">
               Wir beraten nicht nur – wir setzen gemeinsam mit Ihnen um.
             </blockquote>
             <div class="diff-quote-author">
               <strong>Dejan Peric</strong>
-              <span>Gründer, STRAVION</span>
+              <span data-i18n="diff_quote_title">Gründer, STRAVION</span>
             </div>
           </div>
         </div>
 
         <!-- Points -->
         <div class="reveal delay-2">
-          <span class="section-label">Warum STRAVION</span>
-          <h2 class="section-title">Der Unterschied,<br />der zählt</h2>
+          <span class="section-label" data-i18n="diff_label">Warum STRAVION</span>
+          <h2 class="section-title" data-i18n-html="diff_title">Der Unterschied,<br />der zählt</h2>
 
           <div class="diff-points">
 
             <div class="diff-point">
               <span class="diff-point-num">01</span>
               <div class="diff-point-body">
-                <h3 class="diff-point-title">Fokus auf Umsetzung</h3>
-                <p class="diff-point-text">Keine PowerPoint-Strategie ohne Wirkung. Wir begleiten Sie von der ersten Analyse bis zu messbaren Ergebnissen im Tagesgeschäft.</p>
+                <h3 class="diff-point-title" data-i18n="dp1_title">Fokus auf Umsetzung</h3>
+                <p class="diff-point-text" data-i18n="dp1_text">Keine PowerPoint-Strategie ohne Wirkung. Wir begleiten Sie von der ersten Analyse bis zu messbaren Ergebnissen im Tagesgeschäft.</p>
               </div>
             </div>
 
             <div class="diff-point">
               <span class="diff-point-num">02</span>
               <div class="diff-point-body">
-                <h3 class="diff-point-title">Hands-on Mentalität</h3>
-                <p class="diff-point-text">Wir arbeiten direkt vor Ort, mit Ihrem Team, in Ihrer Produktion. Praxisnah statt theoretisch – weil Wandel an der Basis beginnt.</p>
+                <h3 class="diff-point-title" data-i18n="dp2_title">Hands-on Mentalität</h3>
+                <p class="diff-point-text" data-i18n="dp2_text">Wir arbeiten direkt vor Ort, mit Ihrem Team, in Ihrer Produktion. Praxisnah statt theoretisch – weil Wandel an der Basis beginnt.</p>
               </div>
             </div>
 
             <div class="diff-point">
               <span class="diff-point-num">03</span>
               <div class="diff-point-body">
-                <h3 class="diff-point-title">Tiefes Industrieverständnis</h3>
-                <p class="diff-point-text">15+ Jahre operative Erfahrung im produzierenden Gewerbe. Wir sprechen die Sprache Ihrer Branche – und kennen ihre Realitäten.</p>
+                <h3 class="diff-point-title" data-i18n="dp3_title">Tiefes Industrieverständnis</h3>
+                <p class="diff-point-text" data-i18n="dp3_text">15+ Jahre operative Erfahrung im produzierenden Gewerbe. Wir sprechen die Sprache Ihrer Branche – und kennen ihre Realitäten.</p>
               </div>
             </div>
 
             <div class="diff-point">
               <span class="diff-point-num">04</span>
               <div class="diff-point-body">
-                <h3 class="diff-point-title">Messbare Resultate</h3>
-                <p class="diff-point-text">Effizienzsteigerungen, Kostensenkungen, verbesserte Qualität – definiert, verfolgt und nachgewiesen. Ergebnisse, die in Zahlen sprechen.</p>
+                <h3 class="diff-point-title" data-i18n="dp4_title">Messbare Resultate</h3>
+                <p class="diff-point-text" data-i18n="dp4_text">Effizienzsteigerungen, Kostensenkungen, verbesserte Qualität – definiert, verfolgt und nachgewiesen. Ergebnisse, die in Zahlen sprechen.</p>
               </div>
             </div>
 
@@ -2565,11 +2617,11 @@
 
       <div class="cases-header">
         <div class="reveal">
-          <span class="section-label">Fallstudien</span>
-          <h2 class="section-title">Ergebnisse, die<br />in Zahlen sprechen</h2>
+          <span class="section-label" data-i18n="cases_label">Fallstudien</span>
+          <h2 class="section-title" data-i18n-html="cases_title">Ergebnisse, die<br />in Zahlen sprechen</h2>
         </div>
         <div class="cases-header-right reveal delay-2">
-          <p class="section-subtitle">
+          <p class="section-subtitle" data-i18n="cases_subtitle">
             Reale Projekte. Messbare Wirkung. Nachhaltige Veränderung – in Produktion und Betrieb.
           </p>
         </div>
@@ -2579,13 +2631,13 @@
 
         <!-- Case 1 -->
         <div class="case-card reveal" data-num="01">
-          <span class="case-tag">Kaltumformung · Werkzeugoptimierung</span>
+          <span class="case-tag" data-i18n="c1_tag">Kaltumformung · Werkzeugoptimierung</span>
           <div class="case-metric">
             <span class="case-metric-value">EUR 200'000</span>
-            <span class="case-metric-label">/ Jahr gespart</span>
+            <span class="case-metric-label" data-i18n="c1_metric_label">/ Jahr gespart</span>
           </div>
-          <h3 class="case-title">Standzeit-Steigerung Hartmetall-Werkzeug von 5'000 m auf 60'000 m</h3>
-          <p class="case-text">
+          <h3 class="case-title" data-i18n="c1_title">Standzeit-Steigerung Hartmetall-Werkzeug von 5'000 m auf 60'000 m</h3>
+          <p class="case-text" data-i18n="c1_text">
             Optimierung von Hartmetall-Werkzeug und Beschichtung in der Kaltumformung mit nachgewiesener Steigerung der Standzeit um den Faktor 12. Trotz höherer Beschichtungskosten resultierte daraus eine signifikante jährliche Kosteneinsparung.
           </p>
           <div class="case-footer">
@@ -2593,7 +2645,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
               </svg>
-              Projektdauer: 9 Monate
+              <span data-i18n="c1_duration">Projektdauer: 9 Monate</span>
             </span>
             <span class="case-result-pill">+1'100% Standzeit</span>
           </div>
@@ -2601,13 +2653,13 @@
 
         <!-- Case 2 -->
         <div class="case-card reveal delay-2" data-num="02">
-          <span class="case-tag">Präzisionsstahlrohre · Prozessgeschwindigkeit</span>
+          <span class="case-tag" data-i18n="c2_tag">Präzisionsstahlrohre · Prozessgeschwindigkeit</span>
           <div class="case-metric">
             <span class="case-metric-value">EUR 376'000</span>
-            <span class="case-metric-label">/ Jahr reduziert</span>
+            <span class="case-metric-label" data-i18n="c2_metric_label">/ Jahr reduziert</span>
           </div>
-          <h3 class="case-title">500 zusätzliche Maschinenstunden durch Kapazitätsoptimierung</h3>
-          <p class="case-text">
+          <h3 class="case-title" data-i18n="c2_title">500 zusätzliche Maschinenstunden durch Kapazitätsoptimierung</h3>
+          <p class="case-text" data-i18n="c2_text">
             Analyse und Optimierung der Prozessgeschwindigkeit in der Kaltumformung von Präzisionsstahlrohren. Signifikante Verbesserung der Anlagenkapazität mit messbarer Kostensenkung und freigesetzten Ressourcen für weiteres Wachstum.
           </p>
           <div class="case-footer">
@@ -2615,7 +2667,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
               </svg>
-              Projektdauer: 6 Monate
+              <span data-i18n="c2_duration">Projektdauer: 6 Monate</span>
             </span>
             <span class="case-result-pill">+500 h/Jahr</span>
           </div>
@@ -2623,13 +2675,13 @@
 
         <!-- Case 3 -->
         <div class="case-card reveal" data-num="03">
-          <span class="case-tag">Materialfluss · Reshoring · Schweiz</span>
+          <span class="case-tag" data-i18n="c3_tag">Materialfluss · Reshoring · Schweiz</span>
           <div class="case-metric">
             <span class="case-metric-value">–30%</span>
-            <span class="case-metric-label">Durchlaufzeit</span>
+            <span class="case-metric-label" data-i18n="c3_metric_label">Durchlaufzeit</span>
           </div>
-          <h3 class="case-title">Rückverlagerung von China in die Schweiz – von CHF –0.80 auf CHF +0.60 pro Bauteil</h3>
-          <p class="case-text">
+          <h3 class="case-title" data-i18n="c3_title">Rückverlagerung von China in die Schweiz – von CHF –0.80 auf CHF +0.60 pro Bauteil</h3>
+          <p class="case-text" data-i18n="c3_text">
             Optimierung des Materialflusses mit Reduktion der Durchlaufzeit um 30 %. Erfolgreiche Rückverlagerung bei konstant 12'000 Stück Monatsabruf – wirtschaftlich, qualitativ und logistisch überlegen.
           </p>
           <div class="case-footer">
@@ -2637,7 +2689,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
               </svg>
-              Projektdauer: 4 Monate
+              <span data-i18n="c3_duration">Projektdauer: 4 Monate</span>
             </span>
             <span class="case-result-pill">+CHF 1.40 / Stück</span>
           </div>
@@ -2645,13 +2697,13 @@
 
         <!-- Case 4 -->
         <div class="case-card reveal delay-2" data-num="04">
-          <span class="case-tag">Energie · OEE · Produktionssteuerung</span>
+          <span class="case-tag" data-i18n="c4_tag">Energie · OEE · Produktionssteuerung</span>
           <div class="case-metric">
             <span class="case-metric-value">CHF 40'000</span>
-            <span class="case-metric-label">/ Monat gespart</span>
+            <span class="case-metric-label" data-i18n="c4_metric_label">/ Monat gespart</span>
           </div>
-          <h3 class="case-title">Energiekosten von CHF 180'000 auf CHF 140'000 + OEE +13 %</h3>
-          <p class="case-text">
+          <h3 class="case-title" data-i18n="c4_title">Energiekosten von CHF 180'000 auf CHF 140'000 + OEE +13 %</h3>
+          <p class="case-text" data-i18n="c4_text">
             Gezielte Anlagenplanung und optimierte Steuerung der Produktionsressourcen mit dauerhafter Senkung der monatlichen Energiekosten und gleichzeitiger Steigerung der Gesamtanlageneffektivität.
           </p>
           <div class="case-footer">
@@ -2659,7 +2711,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
               </svg>
-              Projektdauer: 3 Monate
+              <span data-i18n="c4_duration">Projektdauer: 3 Monate</span>
             </span>
             <span class="case-result-pill">OEE +13%</span>
           </div>
@@ -2677,9 +2729,9 @@
     <div class="container">
 
       <div class="testimonials-header reveal">
-        <span class="section-label" style="justify-content:center; color:var(--gold-pale);">Kundenstimmen</span>
-        <h2 class="section-title">Was unsere Kunden sagen</h2>
-        <p class="section-subtitle">
+        <span class="section-label" style="justify-content:center; color:var(--gold-pale);" data-i18n="testi_label">Kundenstimmen</span>
+        <h2 class="section-title" data-i18n="testi_title">Was unsere Kunden sagen</h2>
+        <p class="section-subtitle" data-i18n="testi_subtitle">
           Echte Ergebnisse. Echte Partnerschaften. Echtes Vertrauen.
         </p>
       </div>
@@ -2695,14 +2747,14 @@
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
-          <p class="testimonial-text">
+          <p class="testimonial-text" data-i18n="t1_text">
             Dank STRAVION haben wir unsere Durchlaufzeiten in der Produktion um 28 % reduziert. Was uns beeindruckt hat: Dejan und sein Team haben nicht nur Empfehlungen gegeben – sie haben die Umsetzung aktiv mitgetragen.
           </p>
           <div class="testimonial-author">
             <div class="testimonial-avatar">MH</div>
             <div class="testimonial-author-info">
               <span class="testimonial-author-name">Markus Huber</span>
-              <span class="testimonial-author-role">Geschäftsführer · Huber Metallbau AG, CH</span>
+              <span class="testimonial-author-role" data-i18n="t1_role">Geschäftsführer · Huber Metallbau AG, CH</span>
             </div>
           </div>
         </div>
@@ -2716,14 +2768,14 @@
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
-          <p class="testimonial-text">
+          <p class="testimonial-text" data-i18n="t2_text">
             Das Interims Management durch STRAVION in einer kritischen Restrukturierungsphase war ein Wendepunkt für unser Unternehmen. Professionell, bodenständig und mit echtem Industrieverständnis. Absolute Empfehlung.
           </p>
           <div class="testimonial-author">
             <div class="testimonial-avatar">SK</div>
             <div class="testimonial-author-info">
               <span class="testimonial-author-name">Stefan Kovač</span>
-              <span class="testimonial-author-role">Vorstand · Kovač Industrie GmbH, AT</span>
+              <span class="testimonial-author-role" data-i18n="t2_role">Vorstand · Kovač Industrie GmbH, AT</span>
             </div>
           </div>
         </div>
@@ -2737,14 +2789,35 @@
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
-          <p class="testimonial-text">
+          <p class="testimonial-text" data-i18n="t3_text">
             Das Leadership-Coaching mit Dejan Peric hat meine Sichtweise auf Führung grundlegend verändert. Konkrete Werkzeuge, klare Struktur – und jemand, der selbst weiss, wie es sich anfühlt, Verantwortung zu tragen.
           </p>
           <div class="testimonial-author">
             <div class="testimonial-avatar">AN</div>
             <div class="testimonial-author-info">
               <span class="testimonial-author-name">Andrea Niedermaier</span>
-              <span class="testimonial-author-role">Produktionsleiterin · NiedermairTech, DE</span>
+              <span class="testimonial-author-role" data-i18n="t3_role">Produktionsleiterin · NiedermairTech, DE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal delay-6">
+          <span class="testimonial-quote-mark">"</span>
+          <div class="testimonial-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-text" data-i18n="t4_text">
+            Die Zusammenarbeit mit STRAVION war für unser Unternehmen ALPHAMETAL ASSEMBLY DOO in Jagodina (Serbien) äusserst erfolgreich. Durch die gezielte Analyse und Optimierung unserer Produktionsprozesse, die Implementierung von Lean-Management-Prinzipien und die Verbesserung des Wertstroms konnten wir unsere betrieblichen Abläufe langfristig effizienter gestalten. Besonders beeindruckt hat uns das fundierte Fachwissen, der praxisorientierte Ansatz und die Fähigkeit, gemeinsam mit unseren Mitarbeitern Verbesserungspotenziale schnell zu erkennen und wirksame Lösungen umzusetzen. STRAVION steht für Kompetenz, Professionalität und nachhaltige Prozessverbesserung.
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">BP</div>
+            <div class="testimonial-author-info">
+              <span class="testimonial-author-name">Bozo Peric</span>
+              <span class="testimonial-author-role" data-i18n="t4_role">ALPHAMETAL ASSEMBLY DOO · Jagodina, Serbien</span>
             </div>
           </div>
         </div>
@@ -2761,24 +2834,24 @@
     <div class="gold-line-top"></div>
     <div class="container">
       <div class="cta-inner reveal">
-        <div class="cta-label">Nächster Schritt</div>
-        <h2 class="cta-title">
+        <div class="cta-label" data-i18n="cta_label">Nächster Schritt</div>
+        <h2 class="cta-title" data-i18n-html="cta_title">
           Bereit für den nächsten<br />
           <em>Entwicklungsschritt?</em>
         </h2>
-        <p class="cta-sub">
+        <p class="cta-sub" data-i18n-html="cta_sub">
           Vereinbaren Sie ein unverbindliches Strategiegespräch.<br />
           Wir hören zu, analysieren Ihre Situation und zeigen Ihnen konkrete Wege auf.
         </p>
         <div class="cta-actions">
-          <a href="#kontakt" class="btn btn-gold btn-arrow">
+          <a href="#kontakt" class="btn btn-gold btn-arrow" data-i18n="cta_btn_primary">
             Strategiegespräch sichern
           </a>
           <a href="tel:+41795520649" class="btn btn-outline-white">
             +41 79 552 06 49
           </a>
         </div>
-        <p class="cta-note">Unverbindlich · Vertraulich · Kostenlos</p>
+        <p class="cta-note" data-i18n="cta_note">Unverbindlich · Vertraulich · Kostenlos</p>
       </div>
     </div>
   </section>
@@ -2791,9 +2864,9 @@
     <div class="container">
 
       <div style="text-align:center; margin-bottom:64px;" class="reveal">
-        <span class="section-label" style="justify-content:center;">Kontakt</span>
-        <h2 class="section-title">Nehmen Sie Kontakt auf</h2>
-        <p class="section-subtitle" style="margin:16px auto 0; text-align:center;">
+        <span class="section-label" style="justify-content:center;" data-i18n="contact_label">Kontakt</span>
+        <h2 class="section-title" data-i18n="contact_title">Nehmen Sie Kontakt auf</h2>
+        <p class="section-subtitle" style="margin:16px auto 0; text-align:center;" data-i18n="contact_subtitle">
           Wir freuen uns auf Ihre Nachricht. Antworten können Sie innerhalb von 24 Stunden erwarten.
         </p>
       </div>
@@ -2803,7 +2876,7 @@
         <!-- Contact Info -->
         <div class="reveal">
           <h3 style="font-family:var(--font-heading); font-size:1.5rem; color:var(--charcoal); margin-bottom:8px;">STRAVION</h3>
-          <p style="font-size:14px; color:var(--grey-60); line-height:1.75;">
+          <p style="font-size:14px; color:var(--grey-60); line-height:1.75;" data-i18n="contact_tagline">
             Operations Consulting. Built on Partnership.
           </p>
 
@@ -2817,8 +2890,8 @@
                 </svg>
               </div>
               <div class="contact-info-text">
-                <span class="contact-info-label">Adresse</span>
-                <span class="contact-info-val">Ringstrasse 12<br />9300 Wittenbach, Schweiz</span>
+                <span class="contact-info-label" data-i18n="info_address_label">Adresse</span>
+                <span class="contact-info-val" data-i18n-html="info_address_val">Ringstrasse 12<br />9300 Wittenbach, Schweiz</span>
               </div>
             </div>
 
@@ -2829,8 +2902,8 @@
                 </svg>
               </div>
               <div class="contact-info-text">
-                <span class="contact-info-label">Ansprechpartner</span>
-                <span class="contact-info-val">Dejan Peric<br />Gründer & Managing Partner</span>
+                <span class="contact-info-label" data-i18n="info_contact_label">Ansprechpartner</span>
+                <span class="contact-info-val" data-i18n-html="info_contact_val">Dejan Peric<br />Gründer & Managing Partner</span>
               </div>
             </div>
 
@@ -2841,7 +2914,7 @@
                 </svg>
               </div>
               <div class="contact-info-text">
-                <span class="contact-info-label">Telefon</span>
+                <span class="contact-info-label" data-i18n="info_phone_label">Telefon</span>
                 <span class="contact-info-val">
                   <a href="tel:+41795520649">+41 79 552 06 49</a>
                 </span>
@@ -2855,7 +2928,7 @@
                 </svg>
               </div>
               <div class="contact-info-text">
-                <span class="contact-info-label">E-Mail</span>
+                <span class="contact-info-label" data-i18n="info_email_label">E-Mail</span>
                 <span class="contact-info-val">
                   <a href="mailto:info@stravion.ch">info@stravion.ch</a>
                 </span>
@@ -2871,7 +2944,7 @@
 
             <!-- Web3Forms hidden fields -->
             <input type="hidden" name="access_key" value="c21b5963-3ee4-4cfd-94d6-e350afa21409" />
-            <input type="hidden" name="subject" value="Neue Anfrage über stravion.ch" />
+            <input type="hidden" name="subject" id="formSubject" value="Neue Anfrage über stravion.ch" />
             <input type="hidden" name="from_name" value="STRAVION Website" />
             <input type="hidden" name="redirect" value="false" />
             <!-- Honeypot spam protection -->
@@ -2879,65 +2952,70 @@
 
             <div class="form-grid">
               <div class="form-group">
-                <label class="form-label" for="name">Name *</label>
+                <label class="form-label" for="name" data-i18n="form_name_label">Name *</label>
                 <input
                   type="text"
                   id="name"
                   name="name"
                   class="form-input"
+                  data-i18n-placeholder="form_name_ph"
                   placeholder="Max Mustermann"
                   required
                 />
               </div>
               <div class="form-group">
-                <label class="form-label" for="company">Unternehmen</label>
+                <label class="form-label" for="company" data-i18n="form_company_label">Unternehmen</label>
                 <input
                   type="text"
                   id="company"
                   name="company"
                   class="form-input"
+                  data-i18n-placeholder="form_company_ph"
                   placeholder="Muster GmbH"
                 />
               </div>
               <div class="form-group">
-                <label class="form-label" for="email">E-Mail *</label>
+                <label class="form-label" for="email" data-i18n="form_email_label">E-Mail *</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
                   class="form-input"
+                  data-i18n-placeholder="form_email_ph"
                   placeholder="max@muster.ch"
                   required
                 />
               </div>
               <div class="form-group">
-                <label class="form-label" for="phone">Telefon</label>
+                <label class="form-label" for="phone" data-i18n="form_phone_label">Telefon</label>
                 <input
                   type="tel"
                   id="phone"
                   name="phone"
                   class="form-input"
+                  data-i18n-placeholder="form_phone_ph"
                   placeholder="+41 79 123 45 67"
                 />
               </div>
               <div class="form-group full">
-                <label class="form-label" for="interest">Interesse an</label>
+                <label class="form-label" for="interest" data-i18n="form_interest_label">Interesse an</label>
                 <select id="interest" name="interest" class="form-select">
-                  <option value="">Bitte wählen…</option>
-                  <option>Prozessoptimierung</option>
-                  <option>Lean Management</option>
-                  <option>Interims Management</option>
-                  <option>Coaching für Führungskräfte</option>
-                  <option>Projektmanagement</option>
-                  <option>Allgemeine Anfrage</option>
+                  <option value="" data-i18n-opt="form_interest_default">Bitte wählen…</option>
+                  <option data-i18n-opt="form_interest_1">Prozessoptimierung</option>
+                  <option data-i18n-opt="form_interest_2">Lean Management</option>
+                  <option data-i18n-opt="form_interest_3">Interims Management</option>
+                  <option data-i18n-opt="form_interest_4">Coaching für Führungskräfte</option>
+                  <option data-i18n-opt="form_interest_5">Projektmanagement</option>
+                  <option data-i18n-opt="form_interest_6">Allgemeine Anfrage</option>
                 </select>
               </div>
               <div class="form-group full">
-                <label class="form-label" for="message">Nachricht *</label>
+                <label class="form-label" for="message" data-i18n="form_message_label">Nachricht *</label>
                 <textarea
                   id="message"
                   name="message"
                   class="form-textarea"
+                  data-i18n-placeholder="form_message_ph"
                   placeholder="Beschreiben Sie kurz Ihre Situation und was Sie erreichen möchten…"
                   required
                 ></textarea>
@@ -2945,25 +3023,25 @@
             </div>
 
             <div class="form-submit-row">
-              <p class="form-privacy">
+              <p class="form-privacy" data-i18n-html="form_privacy">
                 Ihre Daten werden vertraulich behandelt.<br />
                 Kein Newsletter, kein Spam. Nur Ihre Anfrage.
               </p>
-              <button type="submit" class="btn btn-gold btn-arrow">
+              <button type="submit" class="btn btn-gold btn-arrow" data-i18n="form_submit">
                 Anfrage absenden
               </button>
             </div>
 
             <!-- Success message -->
             <div id="formSuccess" style="display:none; margin-top:20px; padding:20px 24px; background:var(--gold-bg); border-left:3px solid var(--gold); border-radius:0 4px 4px 0;">
-              <p style="font-size:14px; color:var(--charcoal); font-weight:600;">✓ Vielen Dank für Ihre Nachricht!</p>
-              <p style="font-size:13px; color:var(--grey-60); margin-top:4px;">Wir melden uns innerhalb von 24 Stunden bei Ihnen.</p>
+              <p style="font-size:14px; color:var(--charcoal); font-weight:600;" data-i18n="form_success_title">✓ Vielen Dank für Ihre Nachricht!</p>
+              <p style="font-size:13px; color:var(--grey-60); margin-top:4px;" data-i18n="form_success_text">Wir melden uns innerhalb von 24 Stunden bei Ihnen.</p>
             </div>
 
             <!-- Error message -->
             <div id="formError" style="display:none; margin-top:20px; padding:20px 24px; background:#fff5f5; border-left:3px solid #c0392b; border-radius:0 4px 4px 0;">
-              <p style="font-size:14px; color:#c0392b; font-weight:600;">Es ist ein Fehler aufgetreten.</p>
-              <p style="font-size:13px; color:var(--grey-60); margin-top:4px;">Bitte versuchen Sie es erneut oder schreiben Sie direkt an <a href="mailto:info@stravion.ch" style="color:var(--gold);">info@stravion.ch</a></p>
+              <p style="font-size:14px; color:#c0392b; font-weight:600;" data-i18n="form_error_title">Es ist ein Fehler aufgetreten.</p>
+              <p style="font-size:13px; color:var(--grey-60); margin-top:4px;"><span data-i18n="form_error_text">Bitte versuchen Sie es erneut oder schreiben Sie direkt an</span> <a href="mailto:info@stravion.ch" style="color:var(--gold);">info@stravion.ch</a></p>
             </div>
           </form>
         </div>
@@ -2991,7 +3069,7 @@
               onerror="this.style.display='none';"
             />
           </div>
-          <p class="footer-desc">
+          <p class="footer-desc" data-i18n="footer_desc">
             Strategische Beratung für nachhaltige Unternehmensentwicklung im DACH-Raum und Balkan. Built on Partnership.
           </p>
           <div class="footer-social">
@@ -3005,23 +3083,23 @@
 
         <!-- Leistungen -->
         <div>
-          <h4 class="footer-col-title">Leistungen</h4>
+          <h4 class="footer-col-title" data-i18n="footer_col1_title">Leistungen</h4>
           <ul class="footer-links">
-            <li><a href="#leistungen" class="footer-link">Prozessoptimierung</a></li>
-            <li><a href="#leistungen" class="footer-link">Lean Management</a></li>
-            <li><a href="#leistungen" class="footer-link">Interims Management</a></li>
-            <li><a href="#leistungen" class="footer-link">Coaching</a></li>
-            <li><a href="#leistungen" class="footer-link">Projektmanagement</a></li>
+            <li><a href="#leistungen" class="footer-link" data-i18n="s1_title">Prozessoptimierung</a></li>
+            <li><a href="#leistungen" class="footer-link" data-i18n="s2_title">Lean Management</a></li>
+            <li><a href="#leistungen" class="footer-link" data-i18n="s3_title">Interims Management</a></li>
+            <li><a href="#leistungen" class="footer-link" data-i18n="s4_title">Coaching für Führungskräfte</a></li>
+            <li><a href="#leistungen" class="footer-link" data-i18n="s5_title">Projektmanagement</a></li>
           </ul>
         </div>
 
         <!-- Unternehmen -->
         <div>
-          <h4 class="footer-col-title">Unternehmen</h4>
+          <h4 class="footer-col-title" data-i18n="footer_col2_title">Unternehmen</h4>
           <ul class="footer-links">
-            <li><a href="#ueber-uns" class="footer-link">Über uns</a></li>
-            <li><a href="#vorgehen" class="footer-link">Vorgehen</a></li>
-            <li><a href="#kontakt" class="footer-link">Kontakt</a></li>
+            <li><a href="#ueber-uns" class="footer-link" data-i18n="footer_about">Über uns</a></li>
+            <li><a href="#vorgehen" class="footer-link" data-i18n="footer_approach">Vorgehen</a></li>
+            <li><a href="#kontakt" class="footer-link" data-i18n="footer_contact">Kontakt</a></li>
             <li><a href="mailto:info@stravion.ch" class="footer-link">info@stravion.ch</a></li>
             <li><a href="tel:+41795520649" class="footer-link">+41 79 552 06 49</a></li>
           </ul>
@@ -3030,11 +3108,11 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 STRAVION · Dejan Peric · Ringstrasse 12, 9300 Wittenbach</p>
+        <p class="footer-copy" data-i18n="footer_copy">© 2026 STRAVION · Dejan Peric · Ringstrasse 12, 9300 Wittenbach</p>
         <div class="footer-legal">
-          <a href="impressum.html">Impressum</a>
-          <a href="datenschutz.html">Datenschutz</a>
-          <a href="agb.html">AGB</a>
+          <a href="impressum.html" data-i18n="footer_impressum">Impressum</a>
+          <a href="datenschutz.html" data-i18n="footer_datenschutz">Datenschutz</a>
+          <a href="agb.html" data-i18n="footer_agb">AGB</a>
         </div>
       </div>
 
@@ -3043,7 +3121,7 @@
 
 
   <!-- Scroll to top -->
-  <button class="scroll-top" id="scrollTop" aria-label="Nach oben scrollen">
+  <button class="scroll-top" id="scrollTop" data-i18n-aria="scroll_top_aria" aria-label="Nach oben scrollen">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <path d="M5 15l7-7 7 7"/>
     </svg>
@@ -3241,16 +3319,16 @@
           </svg>
         </div>
         <div>
-          <p class="cookie-title">Diese Website verwendet Cookies</p>
+          <p class="cookie-title" data-i18n="cookie_text">Diese Website verwendet Cookies</p>
           <p class="cookie-desc">
             Wir nutzen Cookies, um die Funktionalität der Website sicherzustellen und Ihre Nutzererfahrung zu verbessern.
-            Weitere Informationen finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.
+            Weitere Informationen finden Sie in unserer <a href="datenschutz.html" data-i18n="cookie_more">Datenschutzerklärung</a>.
           </p>
         </div>
       </div>
       <div class="cookie-actions">
-        <button id="cookieDecline" class="cookie-btn cookie-btn-secondary">Nur notwendige</button>
-        <button id="cookieAccept"  class="cookie-btn cookie-btn-primary">Alle akzeptieren</button>
+        <button id="cookieDecline" class="cookie-btn cookie-btn-secondary" data-i18n="cookie_decline">Nur notwendige</button>
+        <button id="cookieAccept"  class="cookie-btn cookie-btn-primary" data-i18n="cookie_accept">Alle akzeptieren</button>
       </div>
     </div>
   </div>
@@ -3374,6 +3452,92 @@
       .cookie-btn { flex: 1; text-align: center; }
     }
   </style>
+
+  <!-- ============================================================
+       LANGUAGE SWITCHER (i18n)
+  ============================================================ -->
+  <script src="translations.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const LANG_KEY = 'stravion_lang';
+
+      function applyLang(lang) {
+        const t = window.STRAVION_TRANSLATIONS && window.STRAVION_TRANSLATIONS[lang];
+        if (!t) return;
+
+        // Update html lang attribute
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute('xml:lang', lang);
+
+        // Text content
+        document.querySelectorAll('[data-i18n]').forEach(function(el) {
+          const key = el.getAttribute('data-i18n');
+          if (t[key] !== undefined) el.textContent = t[key];
+        });
+
+        // HTML content (elements with <br>, <em>, etc.)
+        document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+          const key = el.getAttribute('data-i18n-html');
+          if (t[key] !== undefined) el.innerHTML = t[key];
+        });
+
+        // Placeholder attributes
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (t[key] !== undefined) el.placeholder = t[key];
+        });
+
+        // aria-label attributes
+        document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+          const key = el.getAttribute('data-i18n-aria');
+          if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+        });
+
+        // img alt attributes
+        document.querySelectorAll('[data-i18n-alt]').forEach(function(el) {
+          const key = el.getAttribute('data-i18n-alt');
+          if (t[key] !== undefined) el.setAttribute('alt', t[key]);
+        });
+
+        // select option text
+        document.querySelectorAll('[data-i18n-opt]').forEach(function(el) {
+          const key = el.getAttribute('data-i18n-opt');
+          if (t[key] !== undefined) el.textContent = t[key];
+        });
+
+        // Page title
+        if (t.page_title) document.title = t.page_title;
+
+        // Form subject hidden field
+        const subjectField = document.getElementById('formSubject');
+        if (subjectField && t.form_subject) subjectField.value = t.form_subject;
+
+        // Active button highlight
+        document.querySelectorAll('.lang-btn').forEach(function(btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        try { localStorage.setItem(LANG_KEY, lang); } catch(e) {}
+      }
+
+      // Wire up switcher buttons
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          applyLang(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // Auto-detect language on first visit
+      var savedLang;
+      try { savedLang = localStorage.getItem(LANG_KEY); } catch(e) {}
+      var browserLang = (navigator.language || 'de').substring(0, 2).toLowerCase();
+      var langMap = { de: 'de', en: 'en', sr: 'sr', bs: 'sr', hr: 'sr', mk: 'sr' };
+      var initialLang = savedLang || langMap[browserLang] || 'de';
+      applyLang(initialLang);
+    })();
+  </script>
+
 
   <script>
     (function () {
