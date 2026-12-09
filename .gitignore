@@ -1,0 +1,14 @@
+# System
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Word / Office temp files
+*.docx
+~$*
+
+# Local dev config (contains machine-specific paths)
+.claude/
+
+# Video (large file – deploy separately if needed)
+# promo-video.mp4
